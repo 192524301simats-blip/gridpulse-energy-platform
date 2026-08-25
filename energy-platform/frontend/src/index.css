@@ -1,0 +1,241 @@
+/* ---------------------------------------------------------------
+   GridPulse design tokens
+   Subject: an industrial control-room console for renewable plant
+   operators. Dark "night grid" surface, four asset-type accents,
+   a mono readout face for live metrics, and a circular "health
+   ring" as the page's signature element (echoes turbine/panel discs).
+----------------------------------------------------------------*/
+:root {
+  --bg: #0a0f1a;
+  --panel: #111a2b;
+  --panel-alt: #16213570;
+  --border: #22304a;
+  --text: #e7ecf3;
+  --text-muted: #8a97ac;
+  --text-faint: #58637a;
+
+  --solar: #f5a524;
+  --wind: #2fd3c6;
+  --hydro: #3b9df0;
+  --battery: #33d17b;
+  --warning: #e8b93f;
+  --critical: #f0506e;
+  --info: #3b9df0;
+
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, #14213a 0%, transparent 45%),
+    radial-gradient(circle at 100% 20%, #0f1c2e 0%, transparent 40%);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- layout shell ---------- */
+.app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #0b1220;
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 28px;
+}
+
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: conic-gradient(from 220deg, var(--solar), var(--wind), var(--hydro), var(--battery), var(--solar));
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-link:hover { background: var(--panel-alt); color: var(--text); }
+.nav-link.active { background: #17223b; color: var(--text); box-shadow: inset 2px 0 0 var(--wind); }
+
+.nav-icon { width: 16px; text-align: center; font-size: 15px; opacity: 0.9; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: #0b1220a0;
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.topbar-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.topbar-sub { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+
+.plant-select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+.content { padding: 24px 28px 48px; flex: 1; }
+
+/* ---------- cards / grid ---------- */
+.grid { display: grid; gap: 18px; }
+.grid-kpi { grid-template-columns: repeat(4, 1fr); }
+.grid-main { grid-template-columns: 2fr 1fr; align-items: start; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+/* ---------- KPI / metric card ---------- */
+.metric-card { display: flex; flex-direction: column; gap: 8px; }
+.metric-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-value { font-family: var(--font-mono); font-size: 28px; font-weight: 600; }
+.metric-delta { font-size: 12px; font-weight: 500; }
+.metric-delta.up { color: var(--battery); }
+.metric-delta.down { color: var(--critical); }
+
+/* ---------- health ring (signature element) ---------- */
+.health-ring-wrap { display: flex; align-items: center; gap: 12px; }
+.health-ring-label { display: flex; flex-direction: column; }
+.health-ring-name { font-size: 13px; font-weight: 500; }
+.health-ring-type { font-size: 11px; color: var(--text-faint); text-transform: capitalize; }
+.health-ring-score { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+
+/* ---------- alerts ---------- */
+.alert-item {
+  display: flex; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.alert-item:last-child { border-bottom: none; }
+.alert-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.alert-dot.CRITICAL { background: var(--critical); box-shadow: 0 0 8px var(--critical); }
+.alert-dot.WARNING { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+.alert-dot.INFO { background: var(--info); }
+.alert-message { font-size: 13px; line-height: 1.4; }
+.alert-meta { font-size: 11px; color: var(--text-faint); margin-top: 3px; font-family: var(--font-mono); }
+.alert-ack-btn {
+  background: none; border: 1px solid var(--border); color: var(--text-muted);
+  border-radius: 6px; padding: 3px 8px; font-size: 11px; align-self: flex-start;
+}
+.alert-ack-btn:hover { color: var(--text); border-color: var(--wind); }
+
+/* ---------- table ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-muted); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+td { padding: 12px 10px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge.scheduled { background: #1c2740; color: var(--hydro); }
+.badge.in_progress { background: #2a230f; color: var(--warning); }
+.badge.completed { background: #10281c; color: var(--battery); }
+.badge.overdue { background: #2c1420; color: var(--critical); }
+
+/* ---------- login page ---------- */
+.login-page {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, #16233c 0%, transparent 55%);
+}
+.login-card { width: 380px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+.login-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.login-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.field input {
+  width: 100%; background: #0d1526; border: 1px solid var(--border); color: var(--text);
+  padding: 10px 12px; border-radius: 8px; font-size: 14px;
+}
+.field input:focus { outline: 2px solid var(--wind); outline-offset: 1px; }
+.btn-primary {
+  width: 100%; background: linear-gradient(135deg, var(--wind), var(--hydro));
+  color: #0a0f1a; font-weight: 600; border: none; padding: 11px; border-radius: 8px; font-size: 14px; margin-top: 8px;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.form-error { color: var(--critical); font-size: 13px; margin-bottom: 10px; }
+.login-hint { margin-top: 18px; font-size: 12px; color: var(--text-faint); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .grid-kpi { grid-template-columns: repeat(2, 1fr); }
+  .grid-main { grid-template-columns: 1fr; }
+}
